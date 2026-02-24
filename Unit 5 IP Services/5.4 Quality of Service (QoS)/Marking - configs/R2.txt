@@ -1,0 +1,26 @@
+hostname R2
+!
+ip cef
+!
+class-map match-all TELNET-TRAFFIC
+ match access-group name TELNET-TRAFFIC
+class-map match-all HTTP-TRAFFIC
+ match access-group name HTTP-TRAFFIC
+!
+policy-map MARKING
+ class TELNET-TRAFFIC
+  set precedence 7
+ class HTTP-TRAFFIC
+  set dscp af12
+!
+interface FastEthernet0/0
+ ip address 192.168.12.2 255.255.255.0
+ service-policy input MARKING
+!
+interface FastEthernet0/1
+ ip address 192.168.23.2 255.255.255.0
+!
+ip access-list extended HTTP-TRAFFIC
+ permit tcp any any eq www
+!
+end

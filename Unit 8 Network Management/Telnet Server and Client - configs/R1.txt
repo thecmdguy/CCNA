@@ -1,0 +1,15 @@
+hostname R1
+!
+ip cef
+!
+username admin password 0 my_password
+!
+interface GigabitEthernet0/1
+ ip address 192.168.12.1 255.255.255.0
+!
+ip http server
+ip route 2.2.2.2 255.255.255.255 192.168.12.2
+!
+access-list 1 permit 192.168.12.2
+!
+end

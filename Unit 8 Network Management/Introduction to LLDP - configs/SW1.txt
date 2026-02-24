@@ -1,0 +1,8 @@
+hostname SW1
+!
+interface FastEthernet 0/24
+ description LINK_SW1_SW2
+!
+lldp run
+!
+end

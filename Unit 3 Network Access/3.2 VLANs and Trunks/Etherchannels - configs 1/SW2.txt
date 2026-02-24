@@ -1,0 +1,11 @@
+hostname SW2
+!
+interface GigabitEthernet0/1
+ channel-group 1 mode auto 
+!
+interface GigabitEthernet0/2
+ channel-group 1 mode auto
+!
+interface port-channel 1
+!
+end

@@ -1,0 +1,8 @@
+hostname Web1
+!
+interface FastEthernet0/0
+ ip address 192.168.23.3 255.255.255.0
+!
+ip http server
+!
+end

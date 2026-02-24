@@ -1,0 +1,9 @@
+hostname SW2
+!
+interface FastEthernet0/24
+ ip address 192.168.123.2 255.255.255.0
+!
+interface vlan 20 
+ ntp broadcast
+!
+end

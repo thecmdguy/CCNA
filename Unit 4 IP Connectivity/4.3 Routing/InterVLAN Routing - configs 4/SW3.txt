@@ -1,0 +1,15 @@
+hostname SW3
+!
+ip routing
+!
+interface FastEthernet 0/16
+ switchport trunk encapsulation dot1q 
+ switchport mode trunk
+!
+interface vlan 10
+ ip address 192.168.10.2 255.255.255.0
+!
+router eigrp 10
+ network 192.168.10.0
+!
+end

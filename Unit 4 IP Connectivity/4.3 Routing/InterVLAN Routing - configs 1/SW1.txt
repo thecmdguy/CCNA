@@ -1,0 +1,15 @@
+hostname SW1
+!
+interface fastEthernet0/1
+ switchport mode access 
+ switchport access vlan 10
+!
+interface fastEthernet0/2
+ switchport mode access 
+ switchport access vlan 20
+!
+interface fastEthernet0/3
+ switchport trunk encapsulation dot1q 
+ switchport mode trunk 
+ switchport trunk allowed vlan 10,20
+end

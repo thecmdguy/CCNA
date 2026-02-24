@@ -1,0 +1,42 @@
+hostname SW1
+!
+ip routing
+!
+ip dhcp pool VLAN10
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.254 
+!
+ip dhcp pool VLAN20
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.254 
+!
+ip dhcp pool VLAN30
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.254 
+!
+interface GigabitEthernet0/6
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 10,20,30
+ switchport mode trunk
+ spanning-tree portfast
+!
+interface GigabitEthernet0/7
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet0/8
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+!
+interface Vlan10
+ ip address 192.168.10.254 255.255.255.0
+!
+interface Vlan20
+ ip address 192.168.20.254 255.255.255.0
+!
+interface Vlan30
+ ip address 192.168.30.254 255.255.255.0
+!
+end

@@ -1,0 +1,15 @@
+hostname R2
+!
+interface FastEthernet0/0
+ ip address 192.168.12.2 255.255.255.0
+ ip access-group 100 in
+!
+interface Loopback0
+ ip address 2.2.2.1 255.255.255.0
+!
+access-list 100 permit tcp 1.1.1.0 0.0.0.255 host 2.2.2.2 eq 80
+access-list 100 deny ip any any log
+!
+ip http server
+!
+end

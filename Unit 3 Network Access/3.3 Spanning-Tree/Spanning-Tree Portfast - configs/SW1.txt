@@ -1,0 +1,6 @@
+hostname SW1
+!
+interface FastEthernet0/1
+ spanning-tree portfast
+!
+end

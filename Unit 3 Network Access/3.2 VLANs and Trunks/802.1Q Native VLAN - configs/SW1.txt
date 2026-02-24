@@ -1,0 +1,10 @@
+hostname SW1
+!
+interface Fastethernet 0/24
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 10
+!
+vlan dot1q tag native
+!
+end

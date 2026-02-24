@@ -1,0 +1,12 @@
+hostname HOST1
+!
+no ip routing
+!
+interface FastEthernet0/0
+ ip address 192.168.10.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+ip default-gateway 192.168.10.254
+!
+end

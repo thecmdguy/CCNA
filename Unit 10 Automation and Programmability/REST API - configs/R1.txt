@@ -1,0 +1,14 @@
+hostname R1
+!
+interface Loopback0
+ ip address 1.1.1.1 255.255.255.255
+!
+interface GigabitEthernet2
+ ip address 172.16.1.100 255.255.255.0
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+ip route 0.0.0.0 0.0.0.0 172.16.1.254
+!
+end

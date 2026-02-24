@@ -1,0 +1,17 @@
+hostname SW1
+!
+interface GigabitEthernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode desirable 
+!
+interface GigabitEthernet0/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode desirable 
+!
+interface port-channel 1
+ switchport trunk encapsulation dot1q 
+ switchport mode trunk
+!
+end

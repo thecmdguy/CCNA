@@ -1,0 +1,19 @@
+hostname SW1
+!
+interface FastEthernet0/24
+ ip address 192.168.123.1 255.255.255.0
+!
+ntp authenticate 
+ntp authentication-key 1 md5 NETWORKLESSONS1
+ntp trusted-key 1
+ntp server 192.168.123.3 key 1
+!
+ntp authentication-key 12 md5 NETWORKLESSONS12
+ntp trusted-key 12
+ntp peer 192.168.123.2 key 12 
+!
+access-list 3 permit 192.168.123.2
+access-list 3 permit 192.168.123.3
+ntp access-group peer 3
+!
+end

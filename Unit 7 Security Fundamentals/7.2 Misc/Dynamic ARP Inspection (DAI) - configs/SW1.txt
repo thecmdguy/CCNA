@@ -1,0 +1,32 @@
+hostname SW1
+!
+ip dhcp snooping vlan 123
+no ip dhcp snooping information option
+ip dhcp snooping
+ip arp inspection vlan 123
+ip arp inspection validate src-mac 
+!
+interface FastEthernet0/1
+ switchport access vlan 123
+ switchport mode access
+ ip arp inspection limit rate 10
+ spanning-tree portfast
+!
+interface FastEthernet0/2
+ switchport access vlan 123
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/3
+ switchport access vlan 123
+ switchport mode access
+ ip arp inspection trust
+ spanning-tree portfast
+ ip dhcp snooping trust       
+!
+arp access-list DHCP_ROUTER
+ permit ip host 192.168.1.254 mac host 0016.c7be.0ec8 
+!
+ip arp inspection filter DHCP_ROUTER vlan 123
+!
+end

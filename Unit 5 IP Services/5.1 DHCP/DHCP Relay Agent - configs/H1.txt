@@ -1,0 +1,11 @@
+hostname H1
+!
+no ip routing
+!
+no ip cef
+!
+!
+interface FastEthernet0/0
+ ip address dhcp
+!
+end

@@ -1,0 +1,6 @@
+hostname R5
+!
+interface FastEthernet0/0
+ ntp multicast client 239.1.1.1
+!
+end

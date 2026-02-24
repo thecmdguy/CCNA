@@ -1,0 +1,11 @@
+hostname SW1
+!
+interface GigabitEthernet0/1
+ channel-group 1 mode active 
+!
+interface GigabitEthernet0/2
+ channel-group 1 mode active 
+!
+interface port-channel 1
+!
+end

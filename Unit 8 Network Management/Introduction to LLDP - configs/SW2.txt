@@ -1,0 +1,5 @@
+hostname SW2
+!
+lldp run
+!
+end

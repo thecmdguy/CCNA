@@ -1,0 +1,18 @@
+hostname R2
+!
+interface FastEthernet 0/0
+ ip address 192.168.12.2 255 255.255.0
+ ip access-group NO_FACEBOOK in
+!
+interface FastEthernet 0/1
+ ip address 192.168.23.2 255 255.255.0
+ ip access-group NO_FACEBOOK in
+!
+time-range WORK_HOURS
+ periodic weekdays 09:00 to 17:00
+!
+ip access-list extended NO_FACEBOOK
+ deny tcp any host 192.168.23.3 eq 80 time-range WORK_HOURS
+ permit ip any any
+!
+end

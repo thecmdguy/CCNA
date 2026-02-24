@@ -1,0 +1,22 @@
+hostname R3
+!
+ip cef
+!
+class-map match-all AF12
+ match  dscp af12
+class-map match-all PREC7
+ match  precedence 7
+!
+policy-map COUNTER
+ class AF12
+ class PREC7
+!
+interface FastEthernet0/0
+ ip address 192.168.23.3 255.255.255.0
+ service-policy input COUNTER
+!
+ip route 192.168.12.0 255.255.255.0 192.168.23.2
+!
+ip http server
+!
+end

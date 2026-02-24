@@ -1,0 +1,19 @@
+hostname R3
+!
+interface FastEthernet0/0
+ ip address 192.168.23.3 255.255.255.0
+ ip ospf authentication
+ ip ospf authentication-key MY_SECRET
+!
+interface FastEthernet1/0
+ ip address 192.168.13.3 255.255.255.0
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 mykey
+ ip ospf hello-interval 5
+ ip ospf dead-interval 15
+!
+router ospf 1
+ network 192.168.23.0 0.0.0.255 area 0
+ network 192.168.13.0 0.0.0.255 area 0
+!
+end

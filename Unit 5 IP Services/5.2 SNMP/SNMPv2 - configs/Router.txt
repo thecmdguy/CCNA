@@ -1,0 +1,9 @@
+hostname Router
+!
+snmp-server community TSHOOT ro
+snmp-server location Amsterdam
+snmp-server contact info@networklessons.com
+snmp-server host 192.168.12.2 version 2c TSHOOT
+snmp-server enable traps
+!
+end

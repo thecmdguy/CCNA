@@ -1,0 +1,15 @@
+hostname NAT
+!
+interface FastEthernet0/0
+ ip address 192.168.123.3 255.255.255.0
+ ip nat inside 
+!
+interface FastEthernet1/0
+ ip address 192.168.23.2 255.255.255.0
+ ip nat outside
+!
+ip nat pool MYPOOL 192.168.23.10 192.168.23.20 prefix-length 24
+access-list 1 permit 192.168.123.0 0.0.0.255
+ip nat inside source list 1 pool MYPOOL
+!
+end

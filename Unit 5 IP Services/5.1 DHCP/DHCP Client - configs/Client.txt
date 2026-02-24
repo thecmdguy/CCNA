@@ -1,0 +1,8 @@
+hostname Client
+!
+ip cef
+!
+interface FastEthernet0/0
+ ip address dhcp
+!
+end

@@ -1,0 +1,6 @@
+hostname R6
+!
+interface FastEthernet0/0
+ ntp broadcast client 
+!
+end

@@ -1,0 +1,15 @@
+hostname R1
+!
+interface FastEthernet0/0
+ ip address 192.168.12.1 255.255.255.0
+ ip access-group DROPICMP in
+!
+interface Loopback0
+ ip address 1.1.1.1 255.255.255.0
+!
+ip access-list extended DROPICMP
+ deny   icmp host 192.168.12.2 1.1.1.0 0.0.0.255
+ deny   icmp host 2.2.2.2 1.1.1.0 0.0.0.255
+ permit ip any any
+!
+end

@@ -1,0 +1,11 @@
+hostname CoreRouter
+!
+interface FastEthernet0/0
+ ip address 192.168.123.3 255.255.255.0
+!
+ip name-server 8.8.8.8
+!
+ntp server pool.ntp.org
+ntp update-calendar
+!
+end

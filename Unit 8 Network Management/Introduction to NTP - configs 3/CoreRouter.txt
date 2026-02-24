@@ -1,0 +1,21 @@
+hostname CoreRouter
+!
+interface FastEthernet0/0
+ ip address 192.168.123.3 255.255.255.0
+!
+ip name-server 8.8.8.8
+ntp server pool.ntp.org
+ntp update-calendar
+ntp authenticate
+ntp trusted-key 1
+ntp trusted-key 2
+ntp authentication-key 1 md5 NETWORKLESSONS1
+ntp authentication-key 2 md5 NETWORKLESSONS2
+!
+access-list 1 permit 146.185.130.223
+ntp access-group peer 1
+ntp access-group serve-only 12
+access-list 12 permit 192.168.123.1
+access-list 12 permit 192.168.123.2
+!
+end

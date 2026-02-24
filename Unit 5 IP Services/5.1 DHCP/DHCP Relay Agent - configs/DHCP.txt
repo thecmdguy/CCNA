@@ -1,0 +1,13 @@
+hostname DHCP
+!
+ip dhcp pool NET12
+ network 192.168.12.0 255.255.255.0
+!
+ip cef
+!
+interface FastEthernet0/0
+ ip address 192.168.23.3 255.255.255.0
+!
+ip route 192.168.12.0 255.255.255.0 192.168.23.2
+!
+end

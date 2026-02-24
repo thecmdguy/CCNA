@@ -1,0 +1,23 @@
+hostname R1
+!
+boot system flash:c2800nm-adventerprisek9-mz.151-4.M12a.bin
+!
+ip cef
+!
+ip domain name NETWORKLESSONS.LOCAL
+!
+username admin privilege 15 password 0 cisco
+!
+ip ssh version 2
+ip scp server enable
+!
+interface FastEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+end

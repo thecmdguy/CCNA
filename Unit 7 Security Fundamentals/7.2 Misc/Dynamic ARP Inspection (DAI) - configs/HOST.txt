@@ -1,0 +1,7 @@
+hostname HOST
+!
+interface FastEthernet0/0
+ ip address dhcp
+ duplex auto
+ speed auto
+!end

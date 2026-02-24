@@ -1,0 +1,8 @@
+hostname R2
+!
+ipv6 unicast-routing 
+!
+interface fastEthernet 0/0
+ ipv6 address 2001:1234::/64 eui-64
+!
+end

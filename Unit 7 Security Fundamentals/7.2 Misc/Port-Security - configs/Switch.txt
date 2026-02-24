@@ -1,0 +1,11 @@
+hostname Switch
+!
+interface fastEthernet0/1
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+!
+errdisable recovery cause psecure-violation
+!
+end
